@@ -1,0 +1,620 @@
+:root {
+  --bg: #080e13;
+  --panel: #2f41724a; /* barra lateral ovalada */
+  --accent: #2c6670; /* header accent */
+  --muted: #9aa6b2;
+  --glass: rgba(255, 255, 255, 0.03);
+  --selected: #6b7286;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #0b1220 0%, #0f1a26 100%);/*degradado de fondo principal */
+  color: #dbe6ed;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+/* SIDEBAR */
+.sidebar {
+  width: 84px;
+  background: var(--panel); /* Usamos el color sólido del panel */
+  padding: 24px 10px; /* Un poco más de padding vertical */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  border-radius: 24px; /* Esquinas redondeadas como en la imagen */
+  margin: 18px; /* Margen para separarlo del borde */
+  height: calc(100vh - 36px); /* Ajusta la altura al margen */
+}
+.logo-placeholder {
+  color: #4abee8; /* Color azul para el logo SVG */
+}
+.logo-placeholder img { /* Cambiamos 'svg' por 'img' */
+  width: 44px;
+  height: 44px;
+  object-fit: contain; /* Para que la imagen no se deforme */
+  opacity: 0.9;
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Espacio entre iconos */
+  align-items: center;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 0; /* Sin fondo redondeado */
+  border: none;
+  background: transparent; /* Sin fondo */
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative; /* Necesario para la barra activa */
+}
+.icon-btn svg {
+  width: 22px; /* Iconos ligeramente más grandes */
+  height: 22px;
+  fill: currentColor;
+  opacity: 0.9;
+}
+.icon-btn:hover {
+  background: transparent; /* Sin fondo en hover */
+  color: #4abee8; /* Solo cambia el color */
+  transform: none; /* Sin movimiento */
+}
+.icon-btn.active {
+  background: transparent; /* Sin fondo en activo */
+  color: #4fc4eb;
+}
+
+/* La barra vertical de resaltado */
+.icon-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -12px; /* Posición a la derecha del botón */
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background-color: #4fc4eb;
+  border-radius: 4px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.9;
+}
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: #4abee8;
+  transform: translateX(3px);
+}
+.icon-btn.active {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 180, 210, 0.08),
+    rgba(40, 180, 210, 0.03)
+  );
+  color: #4fc4eb;
+}
+.sidebar-footer {
+  margin-top: auto;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  /* El padding-left debe ser un poco más grande que el ancho del sidebar + su margen */
+  padding: 28px 48px 28px 24px; 
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.left-header .logo-small img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  opacity: 0.9;
+}
+.center-header {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.search input {
+  width: 560px;
+  max-width: 60vw;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: rgba(20, 30, 36, 0.6);
+  color: #cfe9f3;
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+.search input:focus {
+  box-shadow: 0 6px 20px rgba(46, 125, 195, 0.12);
+}
+.right-header {
+  display: flex;
+  align-items: center;
+}
+.btn-outline {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(126, 193, 203, 0.25);
+  background: transparent;
+  color: #d6f0f6;
+  cursor: pointer;
+  transition: all 0.25s;
+  backdrop-filter: blur(4px);
+}
+.btn-outline .arrow {
+  margin-left: 10px;
+  opacity: 0.8;
+}
+.btn-outline:hover {
+  background: rgba(40, 180, 210, 0.06);
+  box-shadow: 0 6px 20px rgba(40, 180, 210, 0.12);
+  transform: translateY(-2px);
+}
+
+/* TABLE CARD */
+.content {
+  margin-top: 28px;
+}
+.table-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  padding: 18px;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* --- CÓDIGO CORREGIDO PARA EL ENCABEZADO SÓLIDO --- */
+
+/* 1. La regla general: color y padding, PERO SIN border-radius */
+thead th {
+  background: linear-gradient( var(--accent), rgba(40, 80, 90, 0.6));
+  padding: 14px 18px;
+  color: #cfeff2;
+  text-align: left;
+  font-weight: 600;
+  border: none;
+}
+
+/* 2. La esquina redondeada SÓLO en la primera celda (izquierda) */
+thead th:first-child {
+  border-radius: 10px 0 0 0;
+}
+
+/* 3. La esquina redondeada SÓLO en la última celda (derecha) */
+thead th:last-child {
+  border-radius: 0 10px 0 0;
+}
+/* --- FIN DEL CÓDIGO CORREGIDO --- */
+
+tbody td {
+  padding: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: #c9dbe2;
+}
+tr.row {
+  transition: all 0.25s;
+  border-radius: 10px;
+}
+tr.row:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(2, 12, 24, 0.6);
+}
+
+/* selected row style */
+tr.row.selected {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(60, 70, 90, 0.35)
+  );
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(2, 12, 24, 0.7);
+}
+
+/* edit icon cell */
+.edit-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.18s;
+}
+.edit-btn svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.9;
+}
+.edit-btn:hover {
+  background: rgba(255, 255, 255, 0.02);
+  transform: scale(1.05);
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .search input {
+    max-width: 320px;
+  }
+}
+
+/* === Ventana emergente NEW DEVICE === */
+.modal-toggle {
+  display: none;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0a131b3c;/*fondo despues de que se depliega la pantalla emergente #0a131b */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 1000;
+}
+
+.modal {
+  background: linear-gradient( var(--accent), rgba(40, 80, 90, 0.6));
+  padding: 28px;
+  border-radius: 14px;
+  width: 420px;
+  max-width: 90%;
+  transform: scale(0.8);
+  transition: all 0.4s ease;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #f9fdff;
+  letter-spacing: 1px;
+}
+
+
+/* === BOTONES DEL MODAL (Todos los modales) === */
+/* === BOTONES DEL MODAL: MISMO TAMAÑO, EXTREMO A EXTREMO === */
+.modal .buttons {
+  display: flex;
+  justify-content: space-between; 
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* 2. Items: Solución DEFINITIVA para Ancho Igual */
+.modal .buttons .cancel, 
+.modal .buttons .add,
+.modal .buttons .btn-delete-confirm,
+.modal .buttons .btn-save {
+  /* REGLAS CLAVE PARA EL ANCHO IGUAL */
+  flex: 1 1 0 !important; 
+  min-width: 0 !important;
+  
+  /* Hacemos que la etiqueta <label> se comporte como un bloque */
+  display: block; 
+  text-align: center;
+  box-sizing: border-box;
+  
+  /* --- Estilos Estéticos --- */
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s;
+  background: transparent;
+  
+  /* Estilo base: Borde y texto de color acento sutil */
+  border: 1px solid rgba(67, 253, 228, 0.5); 
+  color: rgba(67, 253, 228, 0.6);
+}
+
+/* --- HOVER: Letras Blancas y Relleno --- */
+
+.modal .buttons .cancel:hover {
+  background: rgba(67, 253, 228, 0.1);
+  color: #ffffff; /* Letras blancas */
+  border-color: #ffffff;
+}
+
+.modal .buttons .add:hover,
+.modal .buttons .btn-save:hover {
+  background: #2c6670;
+  color: #ffffff; /* Letras blancas */
+  border-color: #ffffff;
+}
+
+/* Estilo para el botón de Confirmar Borrado (Si quieres que sea rojo, si no, usa el estilo .add) */
+.modal .buttons .btn-delete-confirm {
+    border-color: #e34c5f; /* Borde rojo */
+    color: #e34c5f; /* Texto rojo */
+}
+
+.modal .buttons .btn-delete-confirm:hover {
+    background: #e34c5f; /* Fondo rojo en hover */
+    color: #ffffff;
+    border-color: #ffffff;
+}
+#showModal:checked ~ .modal-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#showModal:checked ~ .modal-overlay .modal {
+  transform: scale(1);
+}
+
+/* === Animación del fondo sutil === */
+@keyframes subtle-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* === Overlay del modal === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 19, 27, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1000;
+}
+
+/* === Cuerpo del modal === */
+.modal {
+  background: linear-gradient(
+    -45deg,
+    var(--bg),
+    var(--panel),
+    var(--accent),
+    var(--panel)
+  );
+  background-size: 400% 400%;
+  animation: subtle-pan 15s ease infinite;
+
+  padding: 28px;
+  border-radius: 14px;
+  width: 420px;
+  max-width: 90%;
+  transform: scale(0.8);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f9fdff;
+  opacity: 0;
+}
+
+/* === Activación (cuando el checkbox esté checked) === */
+.modal-toggle:checked ~ .modal-overlay {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-toggle:checked ~ .modal-overlay .modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* === Título === */
+.modal h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #f9fdff;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* === Inputs, selects y textarea === */
+.modal input[type="text"],
+.modal select,
+.modal textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #dbe6ed;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.modal input[type="text"]:focus,
+.modal select:focus,
+.modal textarea:focus {
+  border-color: #43fde4;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* === Opciones del select (para fondos oscuros) === */
+.modal select option {
+  background-color: #0b0c10;
+  color: #dbe6ed;
+}
+
+/* === Contenedor de botones === */
+.modal .buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* === Botones uniformes === */
+.modal .buttons .cancel,
+.modal .buttons .add,
+.modal .buttons .btn-delete-confirm,
+.modal .buttons .btn-save {
+  width: 120px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(67, 253, 228, 0.5);
+  background: transparent;
+  color: rgba(67, 253, 228, 0.8);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-sizing: border-box;
+}
+
+/* === Hover elegante === */
+.modal .buttons .cancel:hover,
+.modal .buttons .add:hover,
+.modal .buttons .btn-delete-confirm:hover,
+.modal .buttons .btn-save:hover {
+  background: rgba(67, 253, 228, 0.1);
+  border-color: rgba(67, 253, 228, 0.8);
+  color: rgba(67, 253, 228, 1);
+}
+
+/* === Contenedor general del formulario === */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* === Filas con dos columnas (inputs o selects) === */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* === Input grande (textarea ocupa todo el ancho) === */
+.modal textarea {
+  width: 100%;
+  resize: none;
+  min-height: 60px;
+}
+
+/* === Inputs y selects (mantiene tu estilo) === */
+.modal input[type="text"],
+.modal select,
+.modal textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #dbe6ed;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.modal input[type="text"]:focus,
+.modal select:focus,
+.modal textarea:focus {
+  border-color: #43fde4;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* === Opciones del select (para fondo oscuro) === */
+.modal select option {
+  background-color: #0b0c10;
+  color: #dbe6ed;
+}
+/* === Campos del modal (base oscura elegante) === */
+.modal input[type="text"],
+.modal select,
+.modal textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(67, 253, 228, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dbe6ed;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 0 transparent;
+}
+
+/* === Efecto neón al enfocar === */
+.modal input[type="text"]:focus,
+.modal select:focus,
+.modal textarea:focus {
+  border-color: #43fde4;
+  box-shadow: 0 0 8px 2px rgba(67, 253, 228, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* === Opciones del select (fondo oscuro) === */
+.modal select option {
+  background-color: #0b0c10;
+  color: #dbe6ed;
+}
